@@ -1,7 +1,7 @@
-From 7b2f13a52e3629f81052faa49e8be973bb9aa3a2 Mon Sep 17 00:00:00 2001
+From 61b0f62df33fa9ac828f566c8b20589524c0e8c4 Mon Sep 17 00:00:00 2001
 From: Lukas Nykryn <lnykryn@redhat.com>
 Date: Thu, 15 Aug 2013 09:54:31 +0200
-Subject: [PATCH] partly support socket activated services
+Subject: [PATCH 1/6] partly support socket activated services
 
 ---
  chkconfig.c      |  9 ++++++---

@@ -1,14 +1,19 @@
 Summary: A system tool for maintaining the /etc/rc*.d hierarchy
 Name: chkconfig
 Version: 1.3.61
-Release: 4%{?dist}
+Release: 5%{?dist}
 License: GPLv2
 Group: System Environment/Base
 Source: http://fedorahosted.org/releases/c/h/chkconfig/%{name}-%{version}.tar.bz2
 BuildRoot: %{_tmppath}/%{name}-%{version}-%{release}-root-%(%{__id_u} -n)
-BuildRequires: newt-devel gettext popt-devel
+BuildRequires: newt-devel gettext popt-devel libselinux-devel
 Conflicts: initscripts <= 5.30-1
 Patch0: 0001-partly-support-socket-activated-services.patch
+Patch1: 0002-leveldb-restore-selinux-context-for-xinetd-conf-file.patch
+Patch2: 0003-leveldb-remove-debug-output.patch
+Patch3: 0004-fix-combination-type-xinetd-list-service.patch
+Patch4: 0005-Makefile-fix-wrongly-behaving-LDFLAGS.patch
+Patch5: 0006-chkconfig-don-t-create-symlinks-if-they-already-exis.patch
 
 %description
 Chkconfig is a basic system utility.  It updates and queries runlevel
@@ -32,6 +37,11 @@ page), ntsysv configures the current runlevel (5 if you're using X).
 %setup -q
 
 %patch0 -p1
+%patch1 -p1
+%patch2 -p1
+%patch3 -p1
+%patch4 -p1
+%patch5 -p1
 
 %build
 
@@ -78,6 +88,11 @@ rm -rf $RPM_BUILD_ROOT
 %{_mandir}/*/ntsysv.8*
 
 %changelog
+* Thu Apr 30 2015 Lukáš Nykrýn <lnykryn@redhat.com> - 1.3.61-5
+- chkconfig: don't create symlinks if they already exist
+- fix combination --type xinetd --list service
+- leveldb: restore selinux context for xinetd conf files
+
 * Fri Jan 24 2014 Daniel Mach <dmach@redhat.com> - 1.3.61-4
 - Mass rebuild 2014-01-24
 
