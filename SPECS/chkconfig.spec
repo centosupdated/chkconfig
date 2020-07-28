@@ -1,7 +1,7 @@
 Summary: A system tool for maintaining the /etc/rc*.d hierarchy
 Name: chkconfig
-Version: 1.11
-Release: 1%{?dist}
+Version: 1.13
+Release: 2%{?dist}
 License: GPLv2
 Group: System Environment/Base
 URL: https://github.com/fedora-sysv/chkconfig
@@ -9,6 +9,7 @@ Source: https://github.com/fedora-sysv/chkconfig/archive/%{version}.tar.gz#/%{na
 BuildRoot: %{_tmppath}/%{name}-%{version}-%{release}-root-%(%{__id_u} -n)
 BuildRequires: newt-devel gettext popt-devel libselinux-devel beakerlib gcc
 Conflicts: initscripts <= 5.30-1
+Provides: alternatives = %{version}-%{release}
 
 %description
 Chkconfig is a basic system utility.  It updates and queries runlevel
@@ -80,6 +81,17 @@ rm -rf $RPM_BUILD_ROOT
 %{_mandir}/*/ntsysv.8*
 
 %changelog
+* Fri Apr 17 2020 Jan Macku <jamacku@redhat.com> - 1.13-2
+- Package onboarded to gating
+
+* Tue Apr 14 2020 Jan Macku <jamacku@redhat.com> - 1.13-1
+- fix typo in translations and fix bogus dates in changelog
+
+* Mon Apr 06 2020 Jan Macku <jamacku@redhat.com> - 1.12-1
+- alternatives setService(): Add missing error mesg - (#1820089)
+- po: update translations
+- rebase
+
 * Mon Sep 10 2018 Lukas Nykryn <lnykryn@redhat.com> - 1.11-1
 - Add tests for --add/remove-slave and use beakerlib
 - alternatives: add-slave and remove-slave
@@ -353,7 +365,7 @@ rm -rf $RPM_BUILD_ROOT
 * Fri Jun  4 2004 Bill Nottingham <notting@redhat.com> 1.3.11-1
 - fix LSB comment parsing (#85678)
 
-* Wed May 29 2004 Bill Nottingham <notting@redhat.com> 1.3.10-1
+* Sat May 29 2004 Bill Nottingham <notting@redhat.com> 1.3.10-1
 - mark alternatives help output for translation (#110526)
 
 * Wed Oct 22 2003 Bill Nottingham <notting@redhat.com> 1.3.9-1
@@ -423,7 +435,7 @@ rm -rf $RPM_BUILD_ROOT
 * Sun Jan 27 2002 Erik Troan <ewt@redhat.com>
 - reimplemented update-alternatives as just alternatives
 
-* Thu Jan 25 2002 Bill Nottingham <notting@redhat.com>
+* Fri Jan 25 2002 Bill Nottingham <notting@redhat.com>
 - add in update-alternatives stuff (perl ATM)
 
 * Mon Aug 27 2001 Trond Eivind Glomsrød <teg@redhat.com>
@@ -468,10 +480,10 @@ rm -rf $RPM_BUILD_ROOT
 * Sun Aug 20 2000 Matt Wilson <msw@redhat.com>
 - new translations
 
-* Tue Aug 16 2000 Nalin Dahyabhai <nalin@redhat.com>
+* Wed Aug 16 2000 Nalin Dahyabhai <nalin@redhat.com>
 - don't worry about extra whitespace on chkconfig: lines (#16150)
 
-* Wed Aug 10 2000 Trond Eivind Glomsrød <teg@redhat.com>
+* Thu Aug 10 2000 Trond Eivind Glomsrød <teg@redhat.com>
 - i18n merge
 
 * Wed Jul 26 2000 Matt Wilson <msw@redhat.com>
